@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Map</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js",
+        "maplibre-gl": "https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <section id="map-page" class="page active-page">
+      <div class="map-page-layout">
+        <div class="map-header">
+          <label class="visually-hidden" for="map-search">Search songs, users, or genres</label>
+          <input
+            type="search"
+            id="map-search"
+            placeholder="Search songs, users, or genres..."
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="search-recommendations"
+          >
+          <div id="search-recommendations" class="recommendations-panel hidden" role="listbox" aria-label="Hakusuositukset"></div>
+        </div>
+
+        <section class="map-area" id="map-area">
+          <div id="map"></div>
+          <button type="button" id="map-account-button" class="map-account-button" aria-label="Open My Stuff menu" aria-haspopup="true" aria-expanded="false" aria-controls="map-account-menu">
+            <svg id="map-account-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5 20c.6-3.3 3.4-5.5 7-5.5s6.4 2.2 7 5.5"></path>
+            </svg>
+            <img id="map-account-avatar" class="map-account-avatar hidden" alt="">
+          </button>
+          <nav id="map-account-menu" class="map-account-menu hidden" aria-label="My Stuff">
+            <a href="#profile-panel" data-stuff-tab="profile">Profile</a>
+            <a href="#published-panel" data-stuff-tab="published">Published songs</a>
+            <a href="#playlists-panel" data-stuff-tab="playlists">Playlists</a>
+            <div id="account-menu-session" class="profile-card map-account-session">
+              <p id="account-menu-username-line" class="hidden"><strong>Signed in as:</strong> <span id="account-menu-username"></span></p>
+              <button type="button" id="account-menu-login" class="secondary-button hidden" data-stuff-tab="profile">Sign in</button>
+              <button type="button" id="account-menu-logout-button" class="secondary-button hidden">Sign out</button>
+              <p id="account-menu-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </nav>
+          <button type="button" id="open-upload-modal" class="map-add-button">Add a song to the map</button>
+        </section>
+      </div>
+
+      <div id="song-upload-modal" class="song-modal hidden" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+        <div class="song-modal-content">
+          <div class="song-modal-header">
+            <h2 id="upload-modal-title">Add a song to the map</h2>
+            <button type="button" id="close-upload-modal" class="modal-close-button" aria-label="Close form">&times;</button>
+          </div>
+
+          <section id="upload-auth-area" aria-label="Sign in">
+            <div id="upload-auth-signed-out" class="profile-card">
+              <h3>Sign in to publish</h3>
+              <p>The upload form will be enabled after you sign in.</p>
+              <form id="upload-auth-form">
+                <label for="upload-auth-username">Artist name</label>
+                <input type="text" id="upload-auth-username" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+
+                <label for="upload-auth-password">Password</label>
+                <input type="password" id="upload-auth-password" name="password" minlength="12" maxlength="200" autocomplete="current-password" required>
+
+                <button type="submit" class="primary-button" data-auth-action="login">Sign in</button>
+                <button type="submit" class="secondary-button" data-auth-action="register">Create account</button>
+              </form>
+              <p id="upload-auth-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <form id="upload-form">
+            <fieldset id="upload-fields" disabled aria-label="Song details">
+              <legend>Song details</legend>
+              <label for="upload-title">Song title</label>
+              <input type="text" id="upload-title" name="title" maxlength="120" required>
+
+              <p class="upload-artist-name"><strong>Artist:</strong> <span id="upload-artist-display"></span></p>
+
+              <p class="location-picker-title"><strong>Location (choose one option)</strong></p>
+              <button type="button" id="use-location-button" class="secondary-button">Use my current location</button>
+              <p class="location-privacy-hint">Your exact GPS coordinates are not uploaded. The map pin is randomized within a 2 km radius of your current location.</p>
+
+              <label for="city-search">Or search for and select a city</label>
+              <input
+                type="search"
+                id="city-search"
+                placeholder="Search for a city..."
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="city-suggestions"
+              >
+              <div id="city-suggestions" class="city-suggestions hidden" role="listbox" aria-label="City suggestions"></div>
+              <p class="location-privacy-hint">When you select a city, the map pin is randomized within 500 m of its center. City search uses OpenStreetMap Nominatim.</p>
+              <p id="location-status" class="location-status" role="status" aria-live="polite">Choose a location before publishing your song.</p>
+              <input type="hidden" id="upload-city" name="city">
+              <input type="hidden" id="upload-lat" name="lat">
+              <input type="hidden" id="upload-lon" name="lon">
+
+              <label for="upload-genre-input">Genre hashtags</label>
+              <div class="genre-picker">
+                <div id="upload-genre-pills" class="genre-pills" role="list" aria-label="Selected genres"></div>
+                <input type="text" id="upload-genre-input" maxlength="65" aria-describedby="upload-genre-help upload-genre-feedback" placeholder="Type a genre and press Space">
+              </div>
+              <input type="hidden" id="upload-hashtags" name="hashtags">
+              <p id="upload-genre-help" class="location-privacy-hint">Press Enter or Space to add a genre. Up to 10 genres.</p>
+              <p id="upload-genre-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+
+              <label for="upload-description">Description</label>
+              <textarea id="upload-description" name="description" rows="3" maxlength="1000"></textarea>
+
+              <label for="upload-audio">MP3 audio file (up to 25 MiB)</label>
+              <input type="file" id="upload-audio" name="audio" accept=".mp3,audio/mpeg" required>
+
+              <label for="upload-cover">Cover image (optional, JPEG/PNG/WebP, up to 5 MiB)</label>
+              <input type="file" id="upload-cover" name="cover" accept="image/jpeg,image/png,image/webp">
+
+              <button type="submit" class="primary-button">Add a song to the map</button>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="my-stuff-page" class="page my-stuff-page">
+      <header class="my-stuff-header">
+        <h1>My Stuff</h1>
+        <button type="button" id="back-to-map" class="back-to-map-button">Back to map</button>
+      </header>
+
+      <div class="my-stuff-content">
+        <div class="my-stuff-tabs" role="tablist" aria-label="My Stuff">
+          <button type="button" class="my-stuff-tab active" id="profile-tab" role="tab" aria-selected="true" aria-controls="profile-panel" data-stuff-tab="profile">Profile</button>
+          <button type="button" class="my-stuff-tab" id="published-tab" role="tab" aria-selected="false" aria-controls="published-panel" data-stuff-tab="published">Published songs</button>
+          <button type="button" class="my-stuff-tab" id="playlists-tab" role="tab" aria-selected="false" aria-controls="playlists-panel" data-stuff-tab="playlists">Playlists</button>
+        </div>
+
+        <section id="profile-panel" class="my-stuff-panel active" role="tabpanel" aria-labelledby="profile-tab">
+          <h2>Profile</h2>
+          <div id="account-signed-out" class="profile-card">
+            <h3>Create an account or sign in</h3>
+            <p>You need an artist name to publish songs.</p>
+            <form id="auth-form">
+              <label for="auth-username">Artist name</label>
+              <input type="text" id="auth-username" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+
+              <label for="auth-password">Password</label>
+              <input type="password" id="auth-password" name="password" minlength="12" maxlength="200" autocomplete="current-password" required>
+
+              <button type="submit" class="primary-button" data-auth-action="login">Sign in</button>
+              <button type="submit" class="secondary-button" data-auth-action="register">Create account</button>
+            </form>
+            <p class="auth-hint">Your password must be at least 12 characters. It cannot be recovered if you forget it.</p>
+          </div>
+          <div id="account-signed-in" class="profile-card hidden">
+            <h3>You are signed in</h3>
+            <img id="profile-picture-preview" class="profile-picture hidden" alt="Profile picture">
+            <form id="profile-picture-form" class="profile-picture-form">
+              <label for="profile-picture-file">Profile picture</label>
+              <input type="file" id="profile-picture-file" name="picture" accept="image/jpeg,image/png,image/webp" required>
+              <button type="submit" class="secondary-button">Upload profile picture</button>
+              <p class="form-hint">JPEG, PNG, or WebP, up to 5 MiB.</p>
+              <p id="profile-picture-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <p><strong>Artist name:</strong> <span id="current-username"></span></p>
+            <p>Your published songs are visible on the public map.</p>
+            <button type="button" id="logout-button" class="secondary-button">Sign out</button>
+          </div>
+          <p id="auth-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="published-panel" class="my-stuff-panel hidden" role="tabpanel" aria-labelledby="published-tab">
+          <h2>Published songs</h2>
+          <div id="my-songs-list"></div>
+        </section>
+
+        <section id="playlists-panel" class="my-stuff-panel hidden" role="tabpanel" aria-labelledby="playlists-tab">
+          <h2>Playlists</h2>
+          <p class="section-intro">Create playlists and save your favorite songs.</p>
+          <p id="playlist-login-prompt" class="hidden">Sign in to save favorites and create your own playlists.</p>
+          <form id="create-playlist-form" class="create-playlist-form hidden">
+            <h3>Create a playlist</h3>
+            <label for="playlist-name">Name</label>
+            <input type="text" id="playlist-name" name="name" maxlength="60" required>
+            <label for="playlist-description">Description</label>
+            <textarea id="playlist-description" name="description" rows="2" maxlength="300"></textarea>
+            <button type="submit" class="primary-button">Create playlist</button>
+          </form>
+          <p id="playlist-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+          <div id="playlists-list"></div>
+          <div id="playlist-detail" class="playlist-detail hidden">
+            <h3 id="playlist-detail-title">Playlist</h3>
+            <p id="playlist-detail-description"></p>
+            <div id="playlist-songs"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div id="public-profile-modal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="public-profile-title">
+      <section class="feature-modal-content public-profile-content">
+        <header class="feature-modal-header">
+          <h2 id="public-profile-title">Artist profile</h2>
+          <button type="button" id="close-public-profile" class="modal-close-button" aria-label="Close profile">&times;</button>
+        </header>
+        <div id="public-profile-body"></div>
+      </section>
+    </div>
+
+    <div id="playlist-picker-modal" class="feature-modal hidden" role="dialog" aria-modal="true" aria-labelledby="playlist-picker-title">
+      <section class="feature-modal-content playlist-picker-content">
+        <header class="feature-modal-header">
+          <h2 id="playlist-picker-title">Add to playlist</h2>
+          <button type="button" id="close-playlist-picker" class="modal-close-button" aria-label="Close">&times;</button>
+        </header>
+        <form id="playlist-picker-form">
+          <label for="playlist-picker-select">Select a playlist</label>
+          <select id="playlist-picker-select" name="playlistId" required></select>
+          <button type="submit" class="primary-button">Add song</button>
+        </form>
+        <p id="playlist-picker-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

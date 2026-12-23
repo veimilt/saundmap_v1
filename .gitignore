@@ -1,0 +1,4 @@
+node_modules/
+data/saundmap.sqlite
+data/saundmap.sqlite-shm
+data/saundmap.sqlite-wal
