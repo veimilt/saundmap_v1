@@ -13,8 +13,8 @@
   --color-surface-soft: #f7f9fa;
   --color-surface-hover: #edf2f4;
   --color-control: #e5ebee;
-  --color-accent: #c2185b;
-  --color-accent-hover: #a3154d;
+  --color-accent: #b52e64;
+  --color-accent-hover: #982552;
   --color-on-accent: #fff;
   --color-text: #222;
   --color-text-muted: #555;
@@ -26,18 +26,18 @@
   --color-action: #222;
   --color-action-hover: #444;
   --color-on-action: #fff;
-  --color-link: #c2185b;
+  --color-link: var(--color-accent);
   --color-success: #287c5b;
   --color-success-hover: #206347;
-  --color-favorite: #c2185b;
-  --color-favorite-hover: #a3154d;
+  --color-favorite: var(--color-accent);
+  --color-favorite-hover: var(--color-accent-hover);
   --color-remove: #777;
   --color-remove-hover: #555;
   --color-overlay: rgba(0, 0, 0, 0.48);
   --color-overlay-strong: rgba(0, 0, 0, 0.55);
   --shadow-inset-surface: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 4px -2px rgba(40, 55, 65, 0.16);
-  --shadow-inset-block: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 4px -1px rgba(40, 55, 65, 0.2);
-  --shadow-block: var(--shadow-inset-block);
+  --shadow-inset-block: inset 0 -2px 4px -1px rgba(40, 55, 65, 0.2);
+  --shadow-block: var(--shadow-inset-block), 0 5px 14px -6px rgba(40, 55, 65, 0.4);
   --shadow-inset-control: inset 0 1px 3px rgba(40, 55, 65, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
   --shadow-inset-input: var(--shadow-inset-control);
   --shadow-inset-button: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 4px -2px rgba(0, 0, 0, 0.4);
@@ -52,12 +52,12 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --color-background: #15191c;
-    --color-surface: #1e2429;
-    --color-surface-raised: #252c32;
-    --color-surface-soft: #283036;
-    --color-surface-hover: #374047;
-    --color-control: #2b3236;
+    --color-background: #0e1114;
+    --color-surface: #21262c;
+    --color-surface-raised: #292e34;
+    --color-surface-soft: #2b3036;
+    --color-surface-hover: #394047;
+    --color-control: #30353b;
     --color-text: #e5ebef;
     --color-text-muted: #c0cbd1;
     --color-text-subtle: #a3b2ba;
@@ -67,12 +67,12 @@
     --color-border-soft: transparent;
     --color-action: #e5ebef;
     --color-action-hover: #cbd6dc;
-    --color-on-action: #171b1e;
-    --color-link: #f281ab;
+    --color-on-action: #171b21;
+    --color-link: #ed9ab9;
     --color-success: #358c68;
     --color-success-hover: #28714f;
-    --color-remove: #849399;
-    --color-remove-hover: #a4b2b8;
+    --color-remove: #8494a2;
+    --color-remove-hover: #a4b2be;
     --color-overlay: rgba(0, 0, 0, 0.68);
     --color-overlay-strong: rgba(0, 0, 0, 0.76);
     --shadow-inset-surface: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -2px 4px -2px rgba(0, 0, 0, 0.4);
@@ -91,11 +91,10 @@
   .upload-artist-name {
     box-shadow: var(--shadow-block);
   }
+}
 
-  .genre-picker:focus-within {
-    outline: 2px solid var(--color-link);
-    outline-offset: 2px;
-  }
+:focus-visible {
+  outline-offset: 0;
 }
 
 html, body {
@@ -321,8 +320,9 @@ body {
   border-radius: 999px;
   background: var(--color-action);
   color: var(--color-on-action);
+  font-family: system-ui, sans-serif;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--shadow-inset-button), var(--shadow-button);
@@ -403,6 +403,7 @@ body {
 
 .map-account-menu .map-account-session {
   margin: 8px 0 0;
+  padding: 12px;
 }
 
 .map-account-session button {
@@ -424,9 +425,9 @@ body {
 }
 
 .profile-card {
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
   border-radius: 8px;
-  padding: 12px;
+  padding: 20px;
   margin-bottom: 12px;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-block);
@@ -459,14 +460,24 @@ body {
   background: var(--color-background);
 }
 
-.my-stuff-header {
+.my-stuff-page.active-page {
   display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.my-stuff-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 16px 24px;
   background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-small);
 }
 
 .my-stuff-header h1 {
@@ -474,22 +485,12 @@ body {
   font-size: 24px;
 }
 
-.back-to-map-button {
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--color-action);
-  color: var(--color-on-action);
-  cursor: pointer;
-  box-shadow: var(--shadow-inset-button);
-}
-
-.back-to-map-button:hover {
-  background: var(--color-action-hover);
-}
-
 .my-stuff-content {
+  flex: 1 1 auto;
+  width: 100%;
   max-width: 1000px;
+  min-height: 0;
+  overflow-y: auto;
   margin: 0 auto;
   padding: 24px;
 }
@@ -497,11 +498,12 @@ body {
 .my-stuff-tabs {
   position: relative;
   display: flex;
-  width: fit-content;
+  justify-content: space-between;
+  width: min(100%, 540px);
   max-width: 100%;
   overflow-x: auto;
   padding: 4px;
-  margin-bottom: 20px;
+  margin: 0 auto 20px;
   border-radius: 999px;
   background: var(--color-control);
   box-shadow: var(--shadow-inset-control);
@@ -524,7 +526,8 @@ body {
 
 .my-stuff-tab {
   position: relative;
-  flex: 0 0 auto;
+  /* The three tabs share half the available space. */
+  flex: 0.166667 0 auto;
   padding: 12px 16px;
   border: 0;
   background: transparent;
@@ -546,6 +549,16 @@ body {
   box-shadow: none;
 }
 
+@media (min-width: 1025px) {
+  .my-stuff-content {
+    padding: 40px 40px 56px;
+  }
+
+  .my-stuff-tabs {
+    margin-bottom: 36px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .my-stuff-tabs::before {
     transition: none;
@@ -554,9 +567,9 @@ body {
 
 .my-stuff-panel {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
   border-radius: 12px;
-  padding: 20px;
+  padding: 24px;
   box-shadow: var(--shadow-block);
 }
 
@@ -567,7 +580,7 @@ body {
 .section-intro {
   color: var(--color-text-subtle);
   margin-top: 0;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 #upload-form input,
@@ -580,13 +593,29 @@ body {
 #playlist-picker-form select {
   width: 100%;
   padding: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   border: 1px solid var(--color-border-strong);
   border-radius: 8px;
   font-size: 16px;
   background: var(--color-control);
   color: var(--color-text);
   box-shadow: var(--shadow-inset-input);
+}
+
+#upload-form input:not([type="file"]):not([type="hidden"]),
+#auth-form input,
+#upload-auth-form input,
+#create-playlist-form input {
+  border-radius: 999px;
+}
+
+#upload-form textarea,
+#create-playlist-form textarea {
+  min-height: calc(3em + 26px);
+  min-height: calc(2lh + 26px);
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
 }
 
 .genre-picker {
@@ -598,7 +627,7 @@ body {
   margin-bottom: 8px;
   padding: 8px;
   border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
+  border-radius: 24px;
   background: var(--color-control);
   box-shadow: var(--shadow-inset-input);
 }
@@ -643,10 +672,34 @@ body {
   margin: 0;
   padding: 8px 4px;
   border: 0;
-  outline: 0;
   background: transparent;
   color: var(--color-text);
   box-shadow: none;
+}
+
+@media (forced-colors: none) {
+  .map-header input:focus,
+  #upload-form input:not(#upload-genre-input):focus,
+  #upload-form textarea:focus,
+  #auth-form input:focus,
+  #upload-auth-form input:focus,
+  #profile-picture-form input:focus,
+  #create-playlist-form input:focus,
+  #create-playlist-form textarea:focus,
+  #playlist-picker-form select:focus,
+  .genre-picker:focus-within {
+    border-color: Highlight;
+    outline: none;
+    box-shadow: inset 0 0 0 1px Highlight, var(--shadow-inset-input);
+  }
+
+  .map-header input:focus {
+    box-shadow: inset 0 0 0 1px Highlight, var(--shadow-inset-input), var(--shadow-small);
+  }
+
+  #upload-form .genre-picker input:focus {
+    outline: none;
+  }
 }
 
 #upload-fields {
@@ -693,7 +746,7 @@ body {
 .city-suggestions {
   max-height: 220px;
   overflow-y: auto;
-  margin: -10px 0 18px;
+  margin: -8px 0 16px;
   padding: 6px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
@@ -725,7 +778,15 @@ body {
 }
 
 .location-privacy-hint {
-  margin: -10px 0 18px;
+  margin: 0 0 16px;
+}
+
+#use-location-button + .location-privacy-hint {
+  margin-top: 8px;
+}
+
+.location-status {
+  margin: 0 0 16px;
 }
 
 #auth-form label {
@@ -750,14 +811,76 @@ body {
   display: none;
 }
 
+#account-signed-out,
+#upload-auth-signed-out,
+#auth-feedback {
+  text-align: center;
+}
+
+#auth-form label,
+#upload-auth-form label {
+  text-align: left;
+}
+
+#auth-form,
+#upload-auth-form {
+  padding-block: 16px;
+}
+
+#auth-form input,
+#upload-auth-form input {
+  text-align: start;
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-actions .auth-mode-toggle {
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-actions .auth-mode-toggle:hover {
+  text-decoration-thickness: 2px;
+}
+
+.auth-actions .primary-button {
+  flex: 0 0 auto;
+  width: min(100%, 224px);
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 24px;
+  margin: 0;
+}
+
+.auth-actions .primary-button.auth-register {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.auth-actions .primary-button.auth-register:hover {
+  background: var(--color-action-hover);
+}
+
 .playlist-card,
 .playlist-song-card,
 .favorite-song-card,
 .my-song-card {
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
   border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-block);
 }
@@ -779,15 +902,17 @@ body {
 }
 
 .playlist-card button,
-.playlist-song-card button,
+.playlist-song-card button:not(.artist-profile-button),
 .favorite-song-card button,
 .my-song-card button,
+.public-profile-song .map-button,
 .song-card-actions button,
 .primary-button,
 .secondary-button {
   margin-top: 10px;
   margin-right: 8px;
-  padding: 8px 10px;
+  min-height: 40px;
+  padding: 10px 16px;
   border: none;
   border-radius: 6px;
   background: var(--color-action);
@@ -797,9 +922,10 @@ body {
 }
 
 .playlist-card button:hover,
-.playlist-song-card button:hover,
+.playlist-song-card button:not(.artist-profile-button):hover,
 .favorite-song-card button:hover,
 .my-song-card button:hover,
+.public-profile-song .map-button:hover,
 .song-card-actions button:hover,
 .primary-button:hover,
 .secondary-button:hover {
@@ -817,6 +943,22 @@ body {
   background: var(--color-accent-hover);
 }
 
+#upload-form button[type="submit"] {
+  width: 100%;
+  margin-right: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .map-add-button {
+    background: #fff;
+    color: var(--color-on-action);
+  }
+
+  .map-add-button:hover {
+    background: var(--color-action-hover);
+  }
+}
+
 .playlist-detail {
   margin-top: 16px;
   padding-top: 16px;
@@ -827,7 +969,7 @@ body {
   max-width: 520px;
   margin: 20px 0;
   padding: 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
   border-radius: 10px;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-block);
@@ -841,7 +983,7 @@ body {
 #profile-picture-form label,
 #playlist-picker-form label {
   display: block;
-  margin: 10px 0 6px;
+  margin: 0 0 8px;
   font-weight: bold;
 }
 
@@ -868,6 +1010,46 @@ body {
   width: 18px;
   height: 18px;
   margin: 0;
+}
+
+@media (prefers-color-scheme: dark) and (forced-colors: none) {
+  .visibility-toggle input[type="checkbox"] {
+    appearance: none;
+    display: grid;
+    flex: 0 0 18px;
+    place-content: center;
+    border: 1px solid #87939d;
+    border-radius: 4px;
+    background: var(--color-control);
+    box-shadow: var(--shadow-inset-input);
+    cursor: pointer;
+  }
+
+  .visibility-toggle input[type="checkbox"]:checked {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    box-shadow: var(--shadow-inset-button);
+  }
+
+  .visibility-toggle input[type="checkbox"]:checked::before {
+    content: "";
+    width: 9px;
+    height: 5px;
+    margin-top: -2px;
+    border-bottom: 2px solid #fff;
+    border-left: 2px solid #fff;
+    transform: rotate(-45deg);
+  }
+
+  .visibility-toggle input[type="checkbox"]:focus-visible {
+    border-color: Highlight;
+    outline: none;
+    box-shadow: inset 0 0 0 1px Highlight, var(--shadow-inset-input);
+  }
+
+  .visibility-toggle input[type="checkbox"]:checked:focus-visible {
+    box-shadow: inset 0 0 0 1px Highlight, var(--shadow-inset-button);
+  }
 }
 
 .song-card-actions {
@@ -903,8 +1085,6 @@ body {
   color: var(--color-link);
   text-decoration: underline;
   cursor: pointer;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
 }
 
 .hidden {
@@ -957,11 +1137,25 @@ body {
   width: min(100%, 720px);
   max-height: min(88vh, 820px);
   overflow-y: auto;
-  padding: 20px;
+  padding: 24px;
   border-radius: 16px;
   background: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--shadow-inset-surface), var(--shadow-modal);
+}
+
+@media (prefers-color-scheme: light) {
+  .public-profile-content {
+    background: var(--color-background);
+  }
+
+  .public-profile-song {
+    background: var(--color-surface);
+  }
+
+  .public-profile-content .modal-close-button {
+    background: var(--color-control);
+  }
 }
 
 .playlist-picker-content {
@@ -1015,8 +1209,8 @@ body {
   align-items: center;
   gap: 12px;
   margin: 8px 0;
-  padding: 10px;
-  border: 1px solid var(--color-border-soft);
+  padding: 16px;
+  border: 1px solid transparent;
   border-radius: 8px;
   box-shadow: var(--shadow-block);
 }
@@ -1049,37 +1243,46 @@ body {
 }
 
 #song-upload-modal.signed-out #upload-form {
-  filter: blur(2px);
-  opacity: 0.45;
+  filter: blur(6px);
   pointer-events: none;
 }
 
 #song-upload-modal.signed-out .song-modal-header h2 {
-  filter: blur(2px);
+  filter: blur(6px);
+}
+
+#song-upload-modal.signed-out .song-modal-header .modal-close-button {
+  position: relative;
+  z-index: 3;
+}
+
+#song-upload-modal:not(.signed-out) #upload-auth-area {
+  display: none;
 }
 
 #song-upload-modal.signed-out #upload-auth-area {
   position: fixed;
-  z-index: 1;
+  z-index: 2;
   top: 50%;
   left: 50%;
   width: min(calc(100vw - 32px), 440px);
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
   transform: translate(-50%, -50%);
 }
 
 #song-upload-modal.signed-out #upload-auth-signed-out {
   margin: 0;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 24px;
   background: var(--color-surface);
-  box-shadow: var(--shadow-inset-surface), var(--shadow-modal);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-modal), 0 14px 48px 4px rgba(0, 0, 0, 0.24);
 }
 
 .song-modal-content {
   width: min(100%, 560px);
   max-height: min(85vh, 760px);
   overflow-y: auto;
-  padding: 20px 24px calc(20px + env(safe-area-inset-bottom));
+  padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
   border-radius: 16px;
   background: var(--color-surface);
   color: var(--color-text);
@@ -1174,15 +1377,14 @@ body {
   }
 
   .my-stuff-header {
-    padding: 14px;
+    padding: 16px;
   }
 
   .my-stuff-content {
-    padding: 14px;
+    padding: 16px;
   }
 
   .my-stuff-tab {
-    flex: 0 0 auto;
     padding: 11px 12px;
     white-space: nowrap;
   }
@@ -1197,11 +1399,24 @@ body {
   .playlist-song-card,
   .favorite-song-card,
   .my-song-card {
-    padding: 12px;
+    padding: 16px;
+  }
+
+  .feature-modal-content {
+    padding: 20px;
+  }
+
+  .song-modal-content {
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  #song-upload-modal.signed-out #upload-auth-signed-out {
+    padding: 20px;
   }
 
   .public-profile-song {
     grid-template-columns: 56px minmax(0, 1fr);
+    padding: 12px;
   }
 
   .public-profile-song .map-button {
@@ -1209,7 +1424,7 @@ body {
   }
 
   .playlist-card button,
-  .playlist-song-card button,
+  .playlist-song-card button:not(.artist-profile-button),
   .favorite-song-card button,
   .my-song-card button,
   .primary-button,
@@ -1217,6 +1432,12 @@ body {
     width: 100%;
     margin-right: 0;
     margin-bottom: 8px;
+  }
+
+  .playlist-card-actions button,
+  .playlist-song-card .song-card-actions button,
+  .song-card-actions button {
+    margin: 0;
   }
 }
 
@@ -1237,10 +1458,6 @@ body {
 
   .my-stuff-header h1 {
     font-size: 22px;
-  }
-
-  .my-stuff-panel {
-    padding: 14px;
   }
 }
 
@@ -1272,4 +1489,14 @@ button.modal-close-button {
 .playlist-add-button .action-icon {
   width: 22px;
   height: 22px;
+}
+
+@media (forced-colors: none) {
+  button:focus-visible,
+  a:focus-visible,
+  .playlist-song-card button:not(.artist-profile-button):focus-visible,
+  .my-stuff-tabs.has-indicator .my-stuff-tab.active:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px Highlight;
+  }
 }

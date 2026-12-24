@@ -302,6 +302,7 @@ function isAllowedStaticPath(requestPath) {
   if ([
     "/index.html",
     "/app.js",
+    "/auth-form.js",
     "/images/saundmap-logo.svg",
     "/location.js",
     "/style.css",
