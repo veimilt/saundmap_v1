@@ -1,5 +1,6 @@
 import * as L from "leaflet";
 import { maplibreGL } from "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs";
+import { setupAuthForm } from "./auth-form.js";
 import { jitterCoordinates, placeCityCoordinates } from "./location.js";
 
 const map = L.map("map", { minZoom: 4, maxZoom: 17 }).setView([54, 15], 5);
@@ -9,26 +10,26 @@ const maplibreMap = mapStyleLayer.getMaplibreMap();
 const mapColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 const mapPaintByScheme = {
   light: {
-    land: { "background-color": "#f39ab8" },
-    "landcover-base": { "fill-color": "#f39ab8" },
-    forest: { "fill-color": "#f5aec6" },
-    grassland: { "fill-color": "#f7bfd2" },
-    "landuse-base": { "fill-color": "#f39ab8" },
+    land: { "background-color": "#f279a2" },
+    "landcover-base": { "fill-color": "#f279a2" },
+    forest: { "fill-color": "#f58db1" },
+    grassland: { "fill-color": "#f8a2bf" },
+    "landuse-base": { "fill-color": "#f279a2" },
     "residential-landuse": {
       "fill-color": [
         "match",
         ["get", "class"],
-        "residential", "#f39ab8",
-        "commercial", "#f5aec6",
-        "industrial", "#ef8eaa",
-        "hospital", "#f7bfd2",
-        "school", "#f5aec6",
-        "university", "#f7bfd2",
-        "cemetery", "#f5aec6",
-        "#f39ab8"
+        "residential", "#f279a2",
+        "commercial", "#f58db1",
+        "industrial", "#e96995",
+        "hospital", "#f8a2bf",
+        "school", "#f58db1",
+        "university", "#f8a2bf",
+        "cemetery", "#f58db1",
+        "#f279a2"
       ]
     },
-    parks: { "fill-color": "#f7bfd2", "fill-outline-color": "#ee8ba9" },
+    parks: { "fill-color": "#f8a2bf", "fill-outline-color": "#e0608b" },
     water: { "fill-color": "#e2e4e7" },
     waterways: { "line-color": "#d3d6da" },
     aeroways: { "line-color": "#ffffff" },
@@ -37,44 +38,44 @@ const mapPaintByScheme = {
     paths: { "line-color": "#ffffff" },
     railways: { "line-color": "#ffffff" },
     boundaries: { "line-color": "#ffffff" },
-    buildings: { "fill-color": "#f5aec6", "fill-outline-color": "#ee8ba9" },
+    buildings: { "fill-color": "#f58db1", "fill-outline-color": "#e0608b" },
     "water-labels": { "text-color": "#777e85", "text-halo-color": "#e2e4e7" },
-    "place-labels": { "text-color": "#52243c", "text-halo-color": "#fff0f5" },
-    "road-labels": { "text-color": "#603148", "text-halo-color": "#fff4ea" }
+    "place-labels": { "text-color": "#361326", "text-halo-color": "#fff0f5" },
+    "road-labels": { "text-color": "#361326", "text-halo-color": "#fff4ea" }
   },
   dark: {
-    land: { "background-color": "#3d2935" },
-    "landcover-base": { "fill-color": "#3d2935" },
-    forest: { "fill-color": "#503746" },
-    grassland: { "fill-color": "#614050" },
-    "landuse-base": { "fill-color": "#3d2935" },
+    land: { "background-color": "#a63d66" },
+    "landcover-base": { "fill-color": "#a63d66" },
+    forest: { "fill-color": "#b44c73" },
+    grassland: { "fill-color": "#c05b80" },
+    "landuse-base": { "fill-color": "#a63d66" },
     "residential-landuse": {
       "fill-color": [
         "match",
         ["get", "class"],
-        "residential", "#3d2935",
-        "commercial", "#503746",
-        "industrial", "#35232e",
-        "hospital", "#614050",
-        "school", "#503746",
-        "university", "#614050",
-        "cemetery", "#503746",
-        "#3d2935"
+        "residential", "#a63d66",
+        "commercial", "#b44c73",
+        "industrial", "#963358",
+        "hospital", "#c05b80",
+        "school", "#b44c73",
+        "university", "#c05b80",
+        "cemetery", "#b44c73",
+        "#a63d66"
       ]
     },
-    parks: { "fill-color": "#614050", "fill-outline-color": "#795368" },
-    water: { "fill-color": "#353a40" },
-    waterways: { "line-color": "#494f56" },
-    aeroways: { "line-color": "#705968" },
-    "road-casings": { "line-color": "#765c6b" },
-    roads: { "line-color": "#a27f91" },
-    paths: { "line-color": "#b18a9e" },
-    railways: { "line-color": "#a27f91" },
-    boundaries: { "line-color": "#806273" },
-    buildings: { "fill-color": "#503746", "fill-outline-color": "#795368" },
-    "water-labels": { "text-color": "#a7adb4", "text-halo-color": "#353a40" },
-    "place-labels": { "text-color": "#f0d7e1", "text-halo-color": "#3d2935" },
-    "road-labels": { "text-color": "#e2c4d1", "text-halo-color": "#3d2935" }
+    parks: { "fill-color": "#c05b80", "fill-outline-color": "#8f3155" },
+    water: { "fill-color": "#0e1114" },
+    waterways: { "line-color": "#39444f" },
+    aeroways: { "line-color": "#e6afc3" },
+    "road-casings": { "line-color": "#e6afc3" },
+    roads: { "line-color": "#e6afc3" },
+    paths: { "line-color": "#e6afc3" },
+    railways: { "line-color": "#e6afc3" },
+    boundaries: { "line-color": "#d48da8" },
+    buildings: { "fill-color": "#b44c73", "fill-outline-color": "#8f3155" },
+    "water-labels": { "text-color": "#a3b2ba", "text-halo-color": "#0e1114" },
+    "place-labels": { "text-color": "#fff0f5", "text-halo-color": "#61213f" },
+    "road-labels": { "text-color": "#ffe6ef", "text-halo-color": "#61213f" }
   }
 };
 
@@ -1499,17 +1500,17 @@ if (openUploadModalButton) {
 }
 
 if (authForm) {
-  authForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    authenticate(event.submitter?.dataset.authAction || "login", authForm, authFeedback);
-  });
+  setupAuthForm(authForm, document.getElementById("account-auth-heading"), authFeedback, {
+    login: "Sign in",
+    register: "Create account"
+  }, authenticate);
 }
 
 if (uploadAuthForm) {
-  uploadAuthForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    authenticate(event.submitter?.dataset.authAction || "login", uploadAuthForm, uploadAuthFeedback);
-  });
+  setupAuthForm(uploadAuthForm, document.getElementById("upload-auth-heading"), uploadAuthFeedback, {
+    login: "Sign in to publish",
+    register: "Create an account to publish"
+  }, authenticate);
 }
 
 if (logoutButton) {
@@ -1534,6 +1535,41 @@ if (profilePictureForm) {
     } catch (error) {
       profilePictureFeedback.textContent = error.message;
     }
+  });
+}
+
+if (!window.CSS?.supports("field-sizing", "content")) {
+  const textareas = document.querySelectorAll("#upload-form textarea, #create-playlist-form textarea");
+  function resizeTextarea(textarea) {
+    textarea.style.height = "auto";
+    if (!textarea.getClientRects().length) return;
+    const style = window.getComputedStyle(textarea);
+    const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+    textarea.style.height = `${textarea.scrollHeight + borders}px`;
+  }
+
+  textareas.forEach(function(textarea) {
+    textarea.addEventListener("input", function() {
+      resizeTextarea(textarea);
+    });
+    textarea.form.addEventListener("reset", function(event) {
+      requestAnimationFrame(function() {
+        if (!event.defaultPrevented) resizeTextarea(textarea);
+      });
+    });
+    if (typeof ResizeObserver !== "undefined") {
+      let width = 0;
+      new ResizeObserver(function(entries) {
+        const newWidth = entries[0].contentRect.width;
+        if (newWidth !== width) {
+          width = newWidth;
+          resizeTextarea(textarea);
+        }
+      }).observe(textarea);
+    }
+  });
+  window.addEventListener("resize", function() {
+    textareas.forEach(resizeTextarea);
   });
 }
 

@@ -26,7 +26,7 @@
           <input
             type="search"
             id="map-search"
-            placeholder="Search songs, users, or genres..."
+            placeholder="Search by title, artist name, or genre"
             autocomplete="off"
             role="combobox"
             aria-autocomplete="list"
@@ -67,29 +67,11 @@
             <button type="button" id="close-upload-modal" class="modal-close-button" aria-label="Close form"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
           </div>
 
-          <section id="upload-auth-area" aria-label="Sign in">
-            <div id="upload-auth-signed-out" class="profile-card">
-              <h3>Sign in to publish</h3>
-              <p>The upload form will be enabled after you sign in.</p>
-              <form id="upload-auth-form">
-                <label for="upload-auth-username">Artist name</label>
-                <input type="text" id="upload-auth-username" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
-
-                <label for="upload-auth-password">Password</label>
-                <input type="password" id="upload-auth-password" name="password" minlength="12" maxlength="200" autocomplete="current-password" required>
-
-                <button type="submit" class="primary-button" data-auth-action="login">Sign in</button>
-                <button type="submit" class="secondary-button" data-auth-action="register">Create account</button>
-              </form>
-              <p id="upload-auth-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
-            </div>
-          </section>
-
           <form id="upload-form">
             <fieldset id="upload-fields" disabled aria-label="Song details">
               <legend>Song details</legend>
               <label for="upload-title">Song title</label>
-              <input type="text" id="upload-title" name="title" maxlength="120" required>
+              <input type="text" id="upload-title" name="title" placeholder="What is your song called?" maxlength="120" required>
 
               <p class="upload-artist-name"><strong>Artist:</strong> <span id="upload-artist-display"></span></p>
 
@@ -101,7 +83,7 @@
               <input
                 type="search"
                 id="city-search"
-                placeholder="Search for a city..."
+                placeholder="Start typing to find a city"
                 autocomplete="off"
                 role="combobox"
                 aria-autocomplete="list"
@@ -125,7 +107,7 @@
               <p id="upload-genre-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
 
               <label for="upload-description">Description</label>
-              <textarea id="upload-description" name="description" rows="3" maxlength="1000"></textarea>
+              <textarea id="upload-description" name="description" placeholder="Share the story behind this song" rows="2" maxlength="1000"></textarea>
 
               <label for="upload-audio">MP3 audio file (up to 25 MiB)</label>
               <input type="file" id="upload-audio" name="audio" accept=".mp3,audio/mpeg" required>
@@ -137,13 +119,32 @@
             </fieldset>
           </form>
         </div>
+        <section id="upload-auth-area" aria-labelledby="upload-auth-heading">
+          <div id="upload-auth-signed-out" class="profile-card">
+            <h3 id="upload-auth-heading" aria-live="polite">Sign in to publish</h3>
+            <p>The upload form will be enabled after you sign in.</p>
+            <form id="upload-auth-form">
+              <label for="upload-auth-username">Artist name</label>
+              <input type="text" id="upload-auth-username" name="username" placeholder="Letters, numbers, and underscores" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+
+              <label for="upload-auth-password">Password</label>
+              <input type="password" id="upload-auth-password" name="password" placeholder="Enter your password (12+ characters)" minlength="12" maxlength="200" autocomplete="current-password" required>
+
+              <div class="auth-actions">
+                <button type="submit" class="primary-button" data-auth-submit data-auth-action="login">Sign in</button>
+                <button type="button" class="auth-mode-toggle" data-auth-toggle>Create account</button>
+              </div>
+            </form>
+            <p id="upload-auth-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </section>
       </div>
     </section>
 
     <section id="my-stuff-page" class="page my-stuff-page">
       <header class="my-stuff-header">
         <h1>My Stuff</h1>
-        <button type="button" id="back-to-map" class="back-to-map-button">Back to map</button>
+        <button type="button" id="back-to-map" class="modal-close-button" aria-label="Back to map" title="Back to map"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </header>
 
       <div class="my-stuff-content">
@@ -156,17 +157,19 @@
         <section id="profile-panel" class="my-stuff-panel active" role="tabpanel" aria-labelledby="profile-tab">
           <h2>Profile</h2>
           <div id="account-signed-out" class="profile-card">
-            <h3>Create an account or sign in</h3>
+            <h3 id="account-auth-heading" aria-live="polite">Sign in</h3>
             <p>You need an artist name to publish songs.</p>
             <form id="auth-form">
               <label for="auth-username">Artist name</label>
-              <input type="text" id="auth-username" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+              <input type="text" id="auth-username" name="username" placeholder="Letters, numbers, and underscores" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
 
               <label for="auth-password">Password</label>
-              <input type="password" id="auth-password" name="password" minlength="12" maxlength="200" autocomplete="current-password" required>
+              <input type="password" id="auth-password" name="password" placeholder="Enter your password (12+ characters)" minlength="12" maxlength="200" autocomplete="current-password" required>
 
-              <button type="submit" class="primary-button" data-auth-action="login">Sign in</button>
-              <button type="submit" class="secondary-button" data-auth-action="register">Create account</button>
+              <div class="auth-actions">
+                <button type="submit" class="primary-button" data-auth-submit data-auth-action="login">Sign in</button>
+                <button type="button" class="auth-mode-toggle" data-auth-toggle>Create account</button>
+              </div>
             </form>
             <p class="auth-hint">Your password must be at least 12 characters. It cannot be recovered if you forget it.</p>
           </div>
@@ -199,9 +202,9 @@
           <form id="create-playlist-form" class="create-playlist-form hidden">
             <h3>Create a playlist</h3>
             <label for="playlist-name">Name</label>
-            <input type="text" id="playlist-name" name="name" maxlength="60" required>
+            <input type="text" id="playlist-name" name="name" placeholder="What is your playlist called?" maxlength="60" required>
             <label for="playlist-description">Description</label>
-            <textarea id="playlist-description" name="description" rows="2" maxlength="300"></textarea>
+            <textarea id="playlist-description" name="description" placeholder="Describe the mood or theme of your playlist" rows="2" maxlength="300"></textarea>
             <button type="submit" class="primary-button">Create playlist</button>
           </form>
           <p id="playlist-feedback" class="auth-feedback" role="status" aria-live="polite"></p>

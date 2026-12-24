@@ -118,6 +118,7 @@ test("starts without bundled songs and keeps the SQLite database private", async
   assert.doesNotMatch(homepageHtml, /id="upload-artist"/);
   assert.match(homepageHtml, /Artist name/);
   assert.equal((await fetch(`${baseUrl}/location.js`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/auth-form.js`)).status, 200);
   const defaultCover = await fetch(`${baseUrl}/images/saundmap-logo.svg`);
   assert.equal(defaultCover.status, 200);
   assert.match(await defaultCover.text(), /Saundmap/);
