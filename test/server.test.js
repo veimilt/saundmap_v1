@@ -111,7 +111,7 @@ test("starts without bundled songs and keeps the SQLite database private", async
   assert.match(homepageHtml, /upload-auth-form/);
   assert.match(homepageHtml, /id="upload-fields" disabled/);
   assert.match(homepageHtml, /id="upload-artist-display"/);
-  assert.match(homepageHtml, /<a href="#playlists-panel" data-stuff-tab="playlists">Playlists<\/a>\s*<div id="account-menu-session"/);
+  assert.match(homepageHtml, /<a href="#playlists-panel" data-stuff-tab="playlists">Playlists<\/a>\s*<p id="account-menu-feedback"[^>]*><\/p>\s*<button type="button" id="account-menu-login"[^>]*>Sign in<\/button>\s*<button type="button" id="account-menu-logout-button"[^>]*>Sign out<\/button>\s*<p id="account-menu-username-line"[^>]*>Signed out<\/p>/);
   assert.match(homepageHtml, /id="account-menu-login"[^>]+data-stuff-tab="profile">Sign in<\/button>/);
   assert.match(homepageHtml, /id="account-menu-logout-button"[^>]*>Sign out<\/button>/);
   assert.doesNotMatch(homepageHtml, /id="upload-logout-button"/);
