@@ -6,12 +6,16 @@
 
 :root {
   color-scheme: light;
-  accent-color: var(--color-link);
-  --color-background: #f5f5f5;
+  accent-color: var(--color-accent);
+  --color-background: #f3f6f8;
   --color-surface: #fff;
-  --color-surface-raised: #fafafa;
-  --color-surface-soft: #f7f7f7;
-  --color-surface-hover: #f0f0f0;
+  --color-surface-raised: #f7f9fa;
+  --color-surface-soft: #f7f9fa;
+  --color-surface-hover: #edf2f4;
+  --color-control: #e5ebee;
+  --color-accent: #c2185b;
+  --color-accent-hover: #a3154d;
+  --color-on-accent: #fff;
   --color-text: #222;
   --color-text-muted: #555;
   --color-text-subtle: #666;
@@ -22,7 +26,7 @@
   --color-action: #222;
   --color-action-hover: #444;
   --color-on-action: #fff;
-  --color-link: #1769aa;
+  --color-link: #c2185b;
   --color-success: #287c5b;
   --color-success-hover: #206347;
   --color-favorite: #c2185b;
@@ -31,6 +35,12 @@
   --color-remove-hover: #555;
   --color-overlay: rgba(0, 0, 0, 0.48);
   --color-overlay-strong: rgba(0, 0, 0, 0.55);
+  --shadow-inset-surface: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 4px -2px rgba(40, 55, 65, 0.16);
+  --shadow-inset-block: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 4px -1px rgba(40, 55, 65, 0.2);
+  --shadow-block: var(--shadow-inset-block);
+  --shadow-inset-control: inset 0 1px 3px rgba(40, 55, 65, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-inset-input: var(--shadow-inset-control);
+  --shadow-inset-button: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 4px -2px rgba(0, 0, 0, 0.4);
   --shadow-small: 0 3px 12px rgba(0, 0, 0, 0.2);
   --shadow-button: 0 3px 12px rgba(0, 0, 0, 0.25);
   --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.2);
@@ -42,36 +52,49 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --color-background: #11151b;
-    --color-surface: #1b2129;
-    --color-surface-raised: #222a34;
-    --color-surface-soft: #252d37;
-    --color-surface-hover: #303a46;
-    --color-text: #e7edf4;
-    --color-text-muted: #c2cbd6;
-    --color-text-subtle: #a0acba;
-    --color-text-secondary: #c2cbd6;
-    --color-border: #3b4652;
-    --color-border-strong: #52606e;
-    --color-border-soft: #46525f;
-    --color-action: #e5e9ef;
-    --color-action-hover: #cbd3dd;
-    --color-on-action: #171b21;
-    --color-link: #80bfff;
+    --color-background: #15191c;
+    --color-surface: #1e2429;
+    --color-surface-raised: #252c32;
+    --color-surface-soft: #283036;
+    --color-surface-hover: #374047;
+    --color-control: #2b3236;
+    --color-text: #e5ebef;
+    --color-text-muted: #c0cbd1;
+    --color-text-subtle: #a3b2ba;
+    --color-text-secondary: #c0cbd1;
+    --color-border: transparent;
+    --color-border-strong: transparent;
+    --color-border-soft: transparent;
+    --color-action: #e5ebef;
+    --color-action-hover: #cbd6dc;
+    --color-on-action: #171b1e;
+    --color-link: #f281ab;
     --color-success: #358c68;
     --color-success-hover: #28714f;
-    --color-favorite: #d34076;
-    --color-favorite-hover: #af2f61;
-    --color-remove: #8290a0;
-    --color-remove-hover: #a0adba;
+    --color-remove: #849399;
+    --color-remove-hover: #a4b2b8;
     --color-overlay: rgba(0, 0, 0, 0.68);
     --color-overlay-strong: rgba(0, 0, 0, 0.76);
+    --shadow-inset-surface: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -2px 4px -2px rgba(0, 0, 0, 0.4);
+    --shadow-inset-block: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 4px -1px rgba(0, 0, 0, 0.5);
+    --shadow-block: var(--shadow-inset-block), 0 3px 10px rgba(0, 0, 0, 0.24);
+    --shadow-inset-control: inset 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-inset-input: inset 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 -1px 0 rgba(255, 255, 255, 0.1);
     --shadow-small: 0 3px 12px rgba(0, 0, 0, 0.4);
     --shadow-button: 0 3px 12px rgba(0, 0, 0, 0.45);
     --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.5);
     --shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.4);
     --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.55);
     --shadow-sheet: 0 -4px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .upload-artist-name {
+    box-shadow: var(--shadow-block);
+  }
+
+  .genre-picker:focus-within {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
   }
 }
 
@@ -124,7 +147,7 @@ body {
   font-size: 16px;
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-inset-input), var(--shadow-small);
 }
 
 .recommendations-panel {
@@ -138,7 +161,7 @@ body {
   border-radius: 16px;
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-popover);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-popover);
 }
 
 @media (prefers-color-scheme: light) {
@@ -149,21 +172,11 @@ body {
     -webkit-backdrop-filter: blur(20px);
   }
 
-  .recommendations-panel button:hover,
-  .recommendations-panel button:focus-visible {
-    background: #fff;
-  }
-
   .city-suggestions {
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid #fff;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-  }
-
-  .city-suggestions button:hover,
-  .city-suggestions button:focus-visible {
-    background: #fff;
   }
 }
 
@@ -188,7 +201,7 @@ body {
 
 .recommendations-panel button:hover,
 .recommendations-panel button:focus-visible {
-  background: var(--color-surface-hover);
+  background: var(--color-control);
 }
 
 .recommendations-panel p {
@@ -223,6 +236,79 @@ body {
   color: var(--color-link);
 }
 
+#map .song-map-popup .leaflet-popup-content-wrapper {
+  overflow: hidden;
+  padding: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-inset-surface), var(--shadow-popover);
+}
+
+#map .song-map-popup .leaflet-popup-content {
+  margin: 0;
+}
+
+#map .song-map-popup .leaflet-popup-close-button {
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+}
+
+#map .song-map-popup .leaflet-popup-close-button:hover,
+#map .song-map-popup .leaflet-popup-close-button:focus-visible {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.song-map-card {
+  width: min(280px, calc(100vw - 72px));
+  overflow-wrap: anywhere;
+}
+
+#map .song-map-card .song-cover {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.song-map-card-body {
+  padding: 16px;
+}
+
+.song-map-card-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+#map .song-map-card .artist-profile-button {
+  padding: 0;
+  border: 0;
+}
+
+#map .song-map-card-description {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+}
+
+.song-map-card audio {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
 .map-add-button {
   position: absolute;
   z-index: 1000;
@@ -239,7 +325,7 @@ body {
   font-weight: bold;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-inset-button), var(--shadow-button);
 }
 
 .map-add-button:hover {
@@ -261,7 +347,7 @@ body {
   background: var(--color-action);
   color: var(--color-on-action);
   cursor: pointer;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-inset-button), var(--shadow-button);
 }
 
 .map-account-button:hover {
@@ -295,7 +381,7 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
-  box-shadow: var(--shadow-popover);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-popover);
 }
 
 .map-account-menu a {
@@ -312,7 +398,7 @@ body {
 
 .map-account-menu a:hover,
 .map-account-menu a:focus-visible {
-  background: var(--color-surface-hover);
+  background: var(--color-control);
 }
 
 .map-account-menu .map-account-session {
@@ -343,6 +429,7 @@ body {
   padding: 12px;
   margin-bottom: 12px;
   background: var(--color-surface-raised);
+  box-shadow: var(--shadow-block);
 }
 
 .song-cover {
@@ -394,6 +481,7 @@ body {
   background: var(--color-action);
   color: var(--color-on-action);
   cursor: pointer;
+  box-shadow: var(--shadow-inset-button);
 }
 
 .back-to-map-button:hover {
@@ -407,26 +495,61 @@ body {
 }
 
 .my-stuff-tabs {
+  position: relative;
   display: flex;
-  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
   margin-bottom: 20px;
-  border-bottom: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-control);
+  box-shadow: var(--shadow-inset-control);
+}
+
+.my-stuff-tabs::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: var(--tab-indicator-width, 0px);
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-inset-button);
+  transform: translateX(var(--tab-indicator-x, 0px));
+  transition: transform 250ms ease, width 250ms ease;
+  pointer-events: none;
 }
 
 .my-stuff-tab {
+  position: relative;
+  flex: 0 0 auto;
   padding: 12px 16px;
   border: 0;
-  border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--color-text-muted);
   font-size: 15px;
+  font-weight: bold;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .my-stuff-tab.active {
-  border-bottom-color: var(--color-action);
-  color: var(--color-text);
-  font-weight: bold;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-inset-button);
+}
+
+.my-stuff-tabs.has-indicator .my-stuff-tab.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-stuff-tabs::before {
+    transition: none;
+  }
 }
 
 .my-stuff-panel {
@@ -434,6 +557,7 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 20px;
+  box-shadow: var(--shadow-block);
 }
 
 .my-stuff-panel h2 {
@@ -460,8 +584,9 @@ body {
   border: 1px solid var(--color-border-strong);
   border-radius: 8px;
   font-size: 16px;
-  background: var(--color-surface);
+  background: var(--color-control);
   color: var(--color-text);
+  box-shadow: var(--shadow-inset-input);
 }
 
 .genre-picker {
@@ -474,7 +599,8 @@ body {
   padding: 8px;
   border: 1px solid var(--color-border-strong);
   border-radius: 8px;
-  background: var(--color-surface);
+  background: var(--color-control);
+  box-shadow: var(--shadow-inset-input);
 }
 
 .genre-pills {
@@ -573,7 +699,7 @@ body {
   border-radius: 8px;
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-menu);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-menu);
 }
 
 .city-suggestions button {
@@ -590,7 +716,7 @@ body {
 
 .city-suggestions button:hover,
 .city-suggestions button:focus-visible {
-  background: var(--color-surface-hover);
+  background: var(--color-control);
 }
 
 .city-suggestions p {
@@ -633,6 +759,7 @@ body {
   padding: 14px;
   margin-bottom: 12px;
   background: var(--color-surface-raised);
+  box-shadow: var(--shadow-block);
 }
 
 .playlist-card h3,
@@ -666,6 +793,7 @@ body {
   background: var(--color-action);
   color: var(--color-on-action);
   cursor: pointer;
+  box-shadow: var(--shadow-inset-button);
 }
 
 .playlist-card button:hover,
@@ -676,6 +804,17 @@ body {
 .primary-button:hover,
 .secondary-button:hover {
   background: var(--color-action-hover);
+}
+
+.map-add-button,
+.primary-button {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.map-add-button:hover,
+.primary-button:hover {
+  background: var(--color-accent-hover);
 }
 
 .playlist-detail {
@@ -691,6 +830,7 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 10px;
   background: var(--color-surface-raised);
+  box-shadow: var(--shadow-block);
 }
 
 .create-playlist-form h3 {
@@ -745,6 +885,9 @@ body {
 }
 
 .playlist-add-button {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
   background: var(--color-success) !important;
 }
 
@@ -818,7 +961,7 @@ body {
   border-radius: 16px;
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-modal);
 }
 
 .playlist-picker-content {
@@ -875,6 +1018,7 @@ body {
   padding: 10px;
   border: 1px solid var(--color-border-soft);
   border-radius: 8px;
+  box-shadow: var(--shadow-block);
 }
 
 .public-profile-song .song-cover {
@@ -928,7 +1072,7 @@ body {
 #song-upload-modal.signed-out #upload-auth-signed-out {
   margin: 0;
   background: var(--color-surface);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-modal);
 }
 
 .song-modal-content {
@@ -939,7 +1083,7 @@ body {
   border-radius: 16px;
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-inset-surface), var(--shadow-modal);
 }
 
 .song-modal-header {
@@ -955,9 +1099,12 @@ body {
 }
 
 .modal-close-button {
+  display: inline-grid;
   flex: 0 0 auto;
   width: 40px;
   height: 40px;
+  padding: 0;
+  place-items: center;
   border: 0;
   border-radius: 50%;
   background: var(--color-surface-hover);
@@ -965,10 +1112,12 @@ body {
   font-size: 26px;
   line-height: 1;
   cursor: pointer;
+  box-shadow: var(--shadow-inset-button);
 }
 
 .favorite-button {
   background: var(--color-favorite) !important;
+  color: var(--color-on-accent) !important;
 }
 
 .favorite-button:hover {
@@ -1030,10 +1179,6 @@ body {
 
   .my-stuff-content {
     padding: 14px;
-  }
-
-  .my-stuff-tabs {
-    overflow-x: auto;
   }
 
   .my-stuff-tab {
@@ -1101,4 +1246,30 @@ body {
 
 button {
   border-radius: 999px !important;
+}
+
+button.favorite-button,
+button.playlist-add-button,
+button.modal-close-button {
+  border-radius: 4px !important;
+}
+
+:is(.song-card-actions, .playlist-song-card, .favorite-song-card, .my-song-card) :is(.favorite-button, .playlist-add-button) {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+}
+
+.action-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.playlist-add-button .action-icon {
+  width: 22px;
+  height: 22px;
 }
