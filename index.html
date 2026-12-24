@@ -49,12 +49,10 @@
             <a href="#profile-panel" data-stuff-tab="profile">Profile</a>
             <a href="#published-panel" data-stuff-tab="published">Published songs</a>
             <a href="#playlists-panel" data-stuff-tab="playlists">Playlists</a>
-            <div id="account-menu-session" class="profile-card map-account-session">
-              <p id="account-menu-username-line" class="hidden"><strong>Signed in as:</strong> <span id="account-menu-username"></span></p>
-              <button type="button" id="account-menu-login" class="secondary-button hidden" data-stuff-tab="profile">Sign in</button>
-              <button type="button" id="account-menu-logout-button" class="secondary-button hidden">Sign out</button>
-              <p id="account-menu-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
-            </div>
+            <p id="account-menu-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            <button type="button" id="account-menu-login" class="secondary-button hidden" data-stuff-tab="profile">Sign in</button>
+            <button type="button" id="account-menu-logout-button" class="secondary-button hidden">Sign out</button>
+            <p id="account-menu-username-line" class="map-account-status" aria-live="polite">Signed out</p>
           </nav>
           <button type="button" id="open-upload-modal" class="map-add-button">Publish a song</button>
         </section>
@@ -148,10 +146,12 @@
       </header>
 
       <div class="my-stuff-content">
-        <div class="my-stuff-tabs" role="tablist" aria-label="My Stuff">
-          <button type="button" class="my-stuff-tab active" id="profile-tab" role="tab" aria-selected="true" aria-controls="profile-panel" data-stuff-tab="profile">Profile</button>
-          <button type="button" class="my-stuff-tab" id="published-tab" role="tab" aria-selected="false" aria-controls="published-panel" data-stuff-tab="published">Published songs</button>
-          <button type="button" class="my-stuff-tab" id="playlists-tab" role="tab" aria-selected="false" aria-controls="playlists-panel" data-stuff-tab="playlists">Playlists</button>
+        <div class="my-stuff-tabs-scroll">
+          <div class="my-stuff-tabs" role="tablist" aria-label="My Stuff">
+            <button type="button" class="my-stuff-tab active" id="profile-tab" role="tab" aria-selected="true" aria-controls="profile-panel" data-stuff-tab="profile">Profile</button>
+            <button type="button" class="my-stuff-tab" id="published-tab" role="tab" aria-selected="false" aria-controls="published-panel" data-stuff-tab="published">Published songs</button>
+            <button type="button" class="my-stuff-tab" id="playlists-tab" role="tab" aria-selected="false" aria-controls="playlists-panel" data-stuff-tab="playlists">Playlists</button>
+          </div>
         </div>
 
         <section id="profile-panel" class="my-stuff-panel active" role="tabpanel" aria-labelledby="profile-tab">

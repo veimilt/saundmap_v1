@@ -149,7 +149,6 @@ const uploadGenreInput = document.getElementById("upload-genre-input");
 const uploadGenrePills = document.getElementById("upload-genre-pills");
 const uploadHashtags = document.getElementById("upload-hashtags");
 const uploadGenreFeedback = document.getElementById("upload-genre-feedback");
-const accountMenuUsername = document.getElementById("account-menu-username");
 const accountMenuFeedback = document.getElementById("account-menu-feedback");
 const accountSignedOut = document.getElementById("account-signed-out");
 const accountSignedIn = document.getElementById("account-signed-in");
@@ -287,8 +286,9 @@ function renderAccount() {
     uploadFields.disabled = !isSignedIn;
   }
   if (uploadModal) uploadModal.classList.toggle("signed-out", !isSignedIn);
-  if (accountMenuUsernameLine) accountMenuUsernameLine.classList.toggle("hidden", !isSignedIn);
-  if (currentUser && accountMenuUsername) accountMenuUsername.textContent = currentUser.username;
+  if (accountMenuUsernameLine) {
+    accountMenuUsernameLine.textContent = currentUser ? `Signed in as: ${currentUser.username}` : "Signed out";
+  }
   if (accountMenuLogin) accountMenuLogin.classList.toggle("hidden", isSignedIn);
   if (accountMenuLogoutButton) accountMenuLogoutButton.classList.toggle("hidden", !isSignedIn);
   if (mapAccountAvatar && mapAccountIcon) {
@@ -377,7 +377,7 @@ async function logout(feedback) {
     renderPlaylists();
     renderSongs(displayedSongs || allSongs);
     renderMySongs();
-    feedback.textContent = "Signed out.";
+    if (feedback !== accountMenuFeedback) feedback.textContent = "Signed out.";
   } catch (error) {
     feedback.textContent = error.message;
   }
