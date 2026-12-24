@@ -162,6 +162,7 @@ const accountMenuLogoutButton = document.getElementById("account-menu-logout-but
 
 const pages = document.querySelectorAll(".page");
 const myStuffTabs = document.querySelectorAll(".my-stuff-tab");
+const myStuffTabRail = document.querySelector(".my-stuff-tabs");
 const myStuffPanels = document.querySelectorAll(".my-stuff-panel");
 const mapAccountMenuButtons = document.querySelectorAll("#map-account-menu [data-stuff-tab]");
 
@@ -443,11 +444,18 @@ function openSongOnMap(song) {
   });
 }
 
+const playlistAddIcon = '<svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
+const closeIcon = '<svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+
+function favoriteIcon(selected) {
+  return `<svg class="action-icon" viewBox="0 0 24 24" fill="${selected ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"></path></svg>`;
+}
+
 function createFavoriteButton(song) {
   const button = document.createElement("button");
   button.className = "favorite-button";
   button.type = "button";
-  button.textContent = isFavorite(song.id) ? "♥" : "♡";
+  button.innerHTML = favoriteIcon(isFavorite(song.id));
   button.setAttribute("aria-label", isFavorite(song.id) ? "Remove from favorites" : "Add to favorites");
   button.setAttribute("aria-pressed", String(isFavorite(song.id)));
 
@@ -462,7 +470,7 @@ function createPlaylistAddButton(song) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "playlist-add-button";
-  button.textContent = "+";
+  button.innerHTML = playlistAddIcon;
   button.setAttribute("aria-label", "Add to playlist");
   button.addEventListener("click", function() {
     openPlaylistPicker(song.id);
@@ -511,36 +519,40 @@ function renderSongs(list) {
     const marker = L.marker([song.lat, song.lon]).addTo(map);
     markers.push(marker);
 
-    const popupGenre = song.genre ? `<strong>Genre:</strong> ${escapeHtml(song.genre)}<br>` : "";
-    const popupDescription = song.description ? `${escapeHtml(song.description)}<br><br>` : "<br>";
+    const popupGenre = song.genre ? `<div><strong>Genre:</strong> ${escapeHtml(song.genre)}</div>` : "";
+    const popupDescription = song.description ? `<p class="song-map-card-description">${escapeHtml(song.description)}</p>` : "";
     const popupCover = songCoverMarkup(song);
 
     marker.bindPopup(`
-      <div style="min-width: 240px;">
+      <div class="song-map-card">
         ${popupCover}
-        <strong>${escapeHtml(song.title)}</strong><br>
-        ${song.username
-          ? `<button type="button" class="artist-profile-button" data-artist-username="${escapeHtml(song.username)}">${escapeHtml(song.artist)}</button>`
-          : escapeHtml(song.artist)}<br>
-        ${escapeHtml(song.city)}<br>
-        ${popupGenre}
-        ${popupDescription}
-        <audio controls style="width: 100%;">
-          <source src="${escapeHtml(song.file)}" type="audio/mpeg">
-          Your browser does not support audio playback.
-        </audio>
-        <div class="song-card-actions">
-          <button type="button" class="favorite-button" data-song-action="favorite" aria-label="${isFavorite(song.id) ? "Remove from favorites" : "Add to favorites"}" aria-pressed="${isFavorite(song.id)}">${isFavorite(song.id) ? "♥" : "♡"}</button>
-          <button type="button" class="playlist-add-button" data-song-action="playlist" aria-label="Add to playlist">+</button>
+        <div class="song-map-card-body">
+          <strong class="song-map-card-title">${escapeHtml(song.title)}</strong>
+          <div>${song.username
+            ? `<button type="button" class="artist-profile-button" data-artist-username="${escapeHtml(song.username)}">${escapeHtml(song.artist)}</button>`
+            : escapeHtml(song.artist)}</div>
+          <div>${escapeHtml(song.city)}</div>
+          ${popupGenre}
+          ${popupDescription}
+          <audio controls>
+            <source src="${escapeHtml(song.file)}" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+          <div class="song-card-actions">
+            <button type="button" class="favorite-button" data-song-action="favorite" aria-label="${isFavorite(song.id) ? "Remove from favorites" : "Add to favorites"}" aria-pressed="${isFavorite(song.id)}">${favoriteIcon(isFavorite(song.id))}</button>
+            <button type="button" class="playlist-add-button" data-song-action="playlist" aria-label="Add to playlist">${playlistAddIcon}</button>
+          </div>
         </div>
       </div>
-    `);
+    `, { className: "song-map-popup" });
 
     marker.on("popupopen", function(event) {
       const popupElement = event.popup.getElement();
       const favoriteButton = popupElement.querySelector('[data-song-action="favorite"]');
       const playlistButton = popupElement.querySelector('[data-song-action="playlist"]');
       const artistButton = popupElement.querySelector("[data-artist-username]");
+      const closeButton = popupElement.querySelector(".leaflet-popup-close-button");
+      if (closeButton) closeButton.innerHTML = closeIcon;
 
       favoriteButton.addEventListener("click", function(clickEvent) {
         clickEvent.preventDefault();
@@ -1171,6 +1183,15 @@ function refreshAllViews() {
   renderMySongs();
 }
 
+function updateMyStuffTabIndicator() {
+  const activeTab = document.querySelector(".my-stuff-tab.active");
+  if (!myStuffTabRail || !activeTab || !activeTab.offsetWidth) return;
+
+  myStuffTabRail.style.setProperty("--tab-indicator-x", `${activeTab.offsetLeft}px`);
+  myStuffTabRail.style.setProperty("--tab-indicator-width", `${activeTab.offsetWidth}px`);
+  myStuffTabRail.classList.add("has-indicator");
+}
+
 function selectMyStuffTab(tabName) {
   const selectedTab = document.querySelector(`.my-stuff-tab[data-stuff-tab="${tabName}"]`);
   if (!selectedTab) return;
@@ -1181,6 +1202,7 @@ function selectMyStuffTab(tabName) {
     tab.setAttribute("aria-selected", String(isSelected));
     tab.tabIndex = isSelected ? 0 : -1;
   });
+  updateMyStuffTabIndicator();
 
   const selectedPanelId = selectedTab.getAttribute("aria-controls");
   myStuffPanels.forEach(function(panel) {
@@ -1216,9 +1238,18 @@ function showPage(pageId) {
   }
 
   if (pageId === "my-stuff-page") {
+    updateMyStuffTabIndicator();
     renderPlaylists();
     renderMySongs();
   }
+}
+
+if (myStuffTabRail && typeof ResizeObserver !== "undefined") {
+  const tabResizeObserver = new ResizeObserver(updateMyStuffTabIndicator);
+  tabResizeObserver.observe(myStuffTabRail);
+  myStuffTabs.forEach(function(tab) {
+    tabResizeObserver.observe(tab);
+  });
 }
 
 myStuffTabs.forEach(function(tab) {
